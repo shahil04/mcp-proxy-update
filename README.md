@@ -1,21 +1,59 @@
 
-Steps
-0. create a project folder(test rempte mcp and open the folder in vscode and also open the terminal for run)
-1. uv init ((IN CMD))
-2. uv add fastmcp (IN CMD)
-3. add the code in main.py (in vscode file)
-4. activate env (IN CMD)-->  .\.venv\Scripts\activate
-5. (IN CMD) --> uv run main.py or ( fastmcp run main.py --transport http --host 0.0.0.0 --port 8000)
-6. (IN CMD) check our mcpserver run or not --> uv run fastmcp dev main.py
+# FastMCP Remote Proxy
 
-The deployed FastMCP server requires OAuth authentication. The first run opens a browser
-for sign-in; complete that flow before using the Inspector.
+This project exposes the tools from the remote FastMCP server through a local
+proxy. The upstream server uses Streamable HTTP and requires OAuth authentication.
 
-6. now create a github repo and push the  code 
-    - git init
-       - git add *
-       - git commit -m "first commit"
-       - git branch -M main
-       - git remote add origin https://github.com/shahil04/test-remote-mcp-server-1.git
-       - git push -u origin main
-7. NOw host this mcp server in cloud --> https://horizon.prefect.io/ 
+## Requirements
+
+- Python 3.11 or newer
+- `uv`
+
+## Setup
+
+```powershell
+uv sync
+```
+
+To create the project from scratch instead:
+
+```powershell
+uv init
+uv add fastmcp
+```
+
+## Run With Inspector
+
+Start the local MCP Inspector with:
+
+```powershell
+uv run fastmcp dev main.py
+```
+
+The first run opens a browser for OAuth sign-in. Complete the login, then open
+the Inspector at `http://127.0.0.1:6274` and refresh the connection.
+
+FastMCP discovers the server through the standard `mcp` variable in `main.py`.
+The entrypoint can also be specified explicitly:
+
+```powershell
+uv run fastmcp dev main.py:mcp
+```
+
+## Run As A Local Stdio Server
+
+```powershell
+uv run main.py
+```
+
+This starts the proxy over stdio for an MCP client such as Claude Desktop.
+
+## Publish Changes
+
+```powershell
+git add .
+git commit -m "Update FastMCP proxy"
+git push
+```
+
+The upstream server is deployed through [FastMCP Cloud](https://horizon.prefect.io/).
